@@ -1,0 +1,53 @@
+================ Configuration Files ================
+src/config.js # Main file 
+config.js 
+*.config.js
+secrets/ 
+keys/ 
+
+================ node_modules ================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+================ Build Files ================
+build/
+dist/
+out/
+.next/
+.nuxt/
+
+================ System Files ================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+================ IDE Files ================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+================ Cache Files ================
+.cache/
+.parcel-cache
+.eslintcache
+.stylelintcache
+
+================ Coverage Files ================
+coverage/
+.nyc_output
+
+================ Dependency Files ================
+.pnp
+.pnp.js
+.yarn/
+.yarnrc.yml
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+================ Temporary Files ================
+*.tmp
+*.temp
