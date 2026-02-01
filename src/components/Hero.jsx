@@ -89,11 +89,13 @@ const Hero = () => {
               </div>
             </h1>
 
-            {/* Description */}
+            {/* Description - UPDATED */}
             <p className="hero-description">
-              Full Stack JavaScript Developer with 6+ months of intensive MERN stack training
-              and 4 months of professional internship. Passionate about building scalable,
-              efficient web applications with clean code and modern practices.
+              <strong>Business Computing Graduate</strong> with 6+ months of intensive Full Stack 
+              professional training and 2 months of hands-on internship experience. 
+              Passionate about creating efficient, scalable web applications using modern 
+              JavaScript technologies. I combine technical expertise with business acumen 
+              to deliver solutions that drive real value.
             </p>
 
             {/* Tech Stack */}
@@ -118,7 +120,7 @@ const Hero = () => {
               ))}
             </div>
 
-            {/* Stats */}
+            {/* Stats - UPDATED */}
             <div className="hero-stats">
               <div className="stat-item">
                 <motion.div 
@@ -129,7 +131,7 @@ const Hero = () => {
                 >
                   6+
                 </motion.div>
-                <div className="stat-label">Months Training</div>
+                <div className="stat-label">Months Pro Training</div>
               </div>
               <div className="stat-item">
                 <motion.div 
@@ -138,7 +140,7 @@ const Hero = () => {
                   animate={{ scale: 1 }}
                   transition={{ delay: 0.4, type: "spring" }}
                 >
-                  4+
+                  2+
                 </motion.div>
                 <div className="stat-label">Months Internship</div>
               </div>
@@ -149,9 +151,9 @@ const Hero = () => {
                   animate={{ scale: 1 }}
                   transition={{ delay: 0.5, type: "spring" }}
                 >
-                  10+
+                  B.Sc.
                 </motion.div>
-                <div className="stat-label">Tech Skills</div>
+                <div className="stat-label">Business Computing</div>
               </div>
               <div className="stat-item">
                 <motion.div 
@@ -213,13 +215,16 @@ const Hero = () => {
                     <span className="code-keyword">const</span> developer = new <span className="code-class">Developer</span>();
                   </div>
                   <div className="code-line">
-                    developer.<span className="code-property">skills</span> = [<span className="code-string">"React"</span>, <span className="code-string">"Node"</span>, <span className="code-string">"MongoDB"</span>];
+                    developer.<span className="code-property">education</span> = <span className="code-string">"B.Sc. Business Computing"</span>;
                   </div>
                   <div className="code-line">
-                    developer.<span className="code-property">experience</span> = <span className="code-string">"Professional"</span>;
+                    developer.<span className="code-property">training</span> = <span className="code-string">"6+ Months Full Stack"</span>;
                   </div>
                   <div className="code-line">
-                    developer.<span className="code-property">available</span> = <span className="code-boolean">true</span>;
+                    developer.<span className="code-property">internship</span> = <span className="code-string">"2+ Months Experience"</span>;
+                  </div>
+                  <div className="code-line">
+                    developer.<span className="code-property">skills</span> = [<span className="code-string">"React"</span>, <span className="code-string">"Node.js"</span>, <span className="code-string">"MongoDB"</span>];
                   </div>
                   <div className="code-line">
                     <span className="code-keyword">return</span> developer.<span className="code-function">build</span>();
@@ -231,18 +236,18 @@ const Hero = () => {
               <div className="skills-chart glass-card">
                 <h4>Skill Proficiency</h4>
                 <div className="chart-bars">
-                  {['React', 'Node.js', 'MongoDB', 'Express'].map((skill, i) => (
+                  {['React', 'Node.js', 'MongoDB', 'Business Analysis'].map((skill, i) => (
                     <div key={i} className="chart-bar">
                       <span className="chart-label">{skill}</span>
                       <div className="chart-progress">
                         <motion.div 
                           className="chart-fill"
                           initial={{ width: 0 }}
-                          animate={{ width: `${85 - i * 10}%` }}
+                          animate={{ width: `${85 - i * 5}%` }}
                           transition={{ delay: 0.5 + i * 0.1, duration: 1 }}
                         />
                       </div>
-                      <span className="chart-percent">{85 - i * 10}%</span>
+                      <span className="chart-percent">{85 - i * 5}%</span>
                     </div>
                   ))}
                 </div>

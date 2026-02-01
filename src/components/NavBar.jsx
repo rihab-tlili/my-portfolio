@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FaHome, FaCode, FaBriefcase, FaEnvelope, FaChevronRight } from 'react-icons/fa';
-import '../styles/Navbar.css'
+import { FaHome, FaCode, FaBriefcase, FaEnvelope, FaChevronRight, FaBars, FaTimes } from 'react-icons/fa';
+import '../styles/Navbar.css';
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -16,7 +17,7 @@ const Navbar = () => {
         const element = document.getElementById(section);
         if (element) {
           const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
+          return rect.top <= 150 && rect.bottom >= 150;
         }
         return false;
       });
@@ -35,7 +36,22 @@ const Navbar = () => {
   ];
 
   const scrollToSection = (sectionId) => {
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    const element = document.getElementById(sectionId);
+    if (element) {
+      // Get navbar height
+      const navbar = document.querySelector('.navbar');
+      const navbarHeight = navbar ? navbar.offsetHeight : 70;
+      
+      // Calculate position
+      const elementTop = element.getBoundingClientRect().top + window.pageYOffset;
+      const offsetPosition = elementTop - navbarHeight;
+
+      // Smooth scroll
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
     setMobileMenuOpen(false);
   };
 
@@ -45,6 +61,13 @@ const Navbar = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 1000
+      }}
     >
       <div className="container-custom">
         <div className="nav-content">
@@ -94,7 +117,7 @@ const Navbar = () => {
             ))}
           </div>
 
-          {/* Contact Button */}
+          {/* Desktop Contact Button */}
           <motion.button
             className="nav-contact-btn"
             onClick={() => scrollToSection('contact')}
@@ -109,47 +132,38 @@ const Navbar = () => {
           <button 
             className="mobile-menu-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
           >
-            <div className={`menu-icon ${mobileMenuOpen ? 'open' : ''}`}>
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
+            {mobileMenuOpen ? <FaTimes /> : <FaBars />}
           </button>
         </div>
-      </div>
 
-      {/* Mobile Menu */}
-      <motion.div 
-        className="mobile-menu"
-        initial={false}
-        animate={{ height: mobileMenuOpen ? 'auto' : 0, opacity: mobileMenuOpen ? 1 : 0 }}
-        transition={{ duration: 0.3 }}
-        style={{ overflow: 'hidden' }}
-      >
-        <div className="mobile-menu-content">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              className={`mobile-nav-link ${activeSection === item.id ? 'active' : ''}`}
-              onClick={() => scrollToSection(item.id)}
+        {/* Mobile Menu */}
+        <div className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}>
+          <div className="mobile-menu-content">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                className={`mobile-nav-link ${activeSection === item.id ? 'active' : ''}`}
+                onClick={() => scrollToSection(item.id)}
+              >
+                <div className="mobile-nav-icon">{item.icon}</div>
+                <span className="mobile-nav-label">{item.label}</span>
+                <FaChevronRight className="mobile-arrow" />
+              </button>
+            ))}
+            <motion.button
+              className="mobile-contact-btn"
+              onClick={() => scrollToSection('contact')}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
             >
-              <div className="mobile-nav-icon">{item.icon}</div>
-              <span>{item.label}</span>
-              <FaChevronRight className="mobile-arrow" />
-            </button>
-          ))}
-          <motion.button
-            className="mobile-contact-btn"
-            onClick={() => scrollToSection('contact')}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            Let's Connect
-            <FaChevronRight className="btn-arrow" />
-          </motion.button>
+              Let's Connect
+              <FaChevronRight className="btn-arrow" />
+            </motion.button>
+          </div>
         </div>
-      </motion.div>
+      </div>
     </motion.nav>
   );
 };

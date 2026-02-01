@@ -1,9 +1,21 @@
 /* Skills.css */
 .skills-section {
-  background: #F8FAFC;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: transparent;
+  padding: 100px 0;
+  margin-top: 0;
 }
 
-/* Skills Grid */
+.skills-section .container-custom {
+  position: relative;
+  z-index: 11;
+}
+
+/* Skills Grid - Keep your original styles, just add shadow */
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -15,14 +27,20 @@
   background: white;
   padding: 2rem;
   border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: 
+    0 20px 40px rgba(37, 99, 235, 0.2),
+    0 10px 20px rgba(37, 99, 235, 0.15),
+    0 0 30px rgba(37, 99, 235, 0.1);
   border: 1px solid rgba(37, 99, 235, 0.1);
-  transition: transform 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .skill-category:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1);
+  box-shadow: 
+    0 25px 50px rgba(37, 99, 235, 0.25),
+    0 15px 30px rgba(37, 99, 235, 0.2),
+    0 0 40px rgba(37, 99, 235, 0.15);
 }
 
 .category-header {
@@ -100,6 +118,14 @@
 /* Certifications */
 .certifications-section {
   margin-top: 5rem;
+  background: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 
+    0 20px 40px rgba(37, 99, 235, 0.2),
+    0 10px 20px rgba(37, 99, 235, 0.15),
+    0 0 30px rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.1);
 }
 
 .certifications-title {
