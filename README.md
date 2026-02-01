@@ -9,7 +9,7 @@
 A modern, responsive portfolio website showcasing skills as a Full Stack Developer. Built with React, Vite, and Framer Motion.
 
 ## 🚀 Live Demo
-**[Visit Portfolio →](https://rihab-tlili-fullstack-dev2003.netlify.app/)**
+**[Visit Portfolio →](https://rihabtlili-frontend-portfolio2.netlify.app/)**
 
 ## 📸 Preview
 ![Portfolio Preview](https://via.placeholder.com/800x400.png?text=Portfolio+Preview+%7C+Modern+Design+%26+Smooth+Animations)
